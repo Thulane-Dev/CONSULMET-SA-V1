@@ -1,0 +1,224 @@
+:root {
+  /* --primary-color: #2654d4; */
+  --primary-color: #0100fe;
+  --background_color: #f8fafc;
+  --secondary-primary-color: #2654d4;
+  --secondary-color: #5268ff;
+  /* #0029F2  */
+  /* #4E7DF7  */
+  --text-color: #f2f1f3;
+  --secondary-background: #f4f6fa;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  color: rgb(19, 30, 60);
+  background-color: var(--background_color) !important;
+}
+
+body::before {
+  display: block;
+  content: "";
+  height: 120px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Navbar style  */
+.navbar_background {
+  background-color: #ffffff !important;
+  /* box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.05); */
+}
+
+.navbar_image {
+  height: 60px;
+  min-width: 100px;
+  object-fit: cover;
+}
+
+/* Page header  */
+.page_titles {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0b1f3a;
+}
+
+.location {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.primary_btn {
+  background: var(--primary-color);
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+}
+
+.delete_user_btn {
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+}
+
+.outline_btn {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  /* border-radius: 15px; */
+  font-size: 14px;
+}
+
+.outline_dark_btn {
+  font-size: 14px;
+}
+
+.download_btn {
+  background-color: var(--primary-color);
+  color: white;
+  /* border-radius: 15px; */
+  font-size: 14px;
+}
+
+/* Search Bar */
+.search-bar input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* list style  */
+.section_card {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.person_icon {
+  height: 35px;
+  width: 35px;
+  font-size: 17px;
+  background-color: #cfe2ff;
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.table_titles {
+  text-align: left;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.table_text {
+  font-size: 14px;
+}
+
+/* Form Styling */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+.qr_code_css {
+  height: 180px;
+  width: 180px;
+  object-fit: contain;
+}
+
+@media screen and (max-width: 576px) {
+  .list_margin {
+    margin-top: 20px;
+  }
+
+  .sm_font_size {
+    font-size: 13px !important;
+  }
+
+  .team_title_sm {
+    font-size: 16px !important;
+  }
+
+  .qr_code_css {
+    height: 150px;
+    width: 150px;
+    object-fit: contain;
+  }
+
+  .person_icon {
+    height: 43px;
+    width: 43px;
+    font-size: 22px;
+    background-color: #cfe2ff;
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* .table_titles {
+    text-align: left;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+  } */
+}

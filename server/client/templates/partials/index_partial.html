@@ -1,0 +1,200 @@
+<!-- ======== Team Members List ======== -->
+<ul class="list-group list-group-flush">
+  <li class="list-group-item px-0">
+    <div class="row py-3 d-flex align-items-center">
+      <div class="col">
+        <p class="mb-0 table_titles">Name</p>
+      </div>
+      <div class="col d-none d-md-block">
+        <p class="mb-0 table_titles">Job title</p>
+      </div>
+      <div class="col d-none d-md-block">
+        <p class="mb-0 table_titles">Phone</p>
+      </div>
+      <div class="col d-none d-md-block"></div>
+    </div>
+  </li>
+  {% for data in team %}
+  <li class="list-group-item px-0">
+    <div class="row py-2 d-flex align-items-center">
+      <div class="col d-flex align-items-center gap-3">
+        <div class="person_icon">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <p class="mb-0 table_text fw-bold muted text-dark team_title_sm">
+          {{data.full_name}}
+        </p>
+      </div>
+      <div class="col d-none d-md-block">
+        <p class="mb-0 table_text muted">{{data.role}}</p>
+      </div>
+      <div class="col d-none d-md-block">
+        <p class="mb-0 table_text muted">{{data.phone}}</p>
+      </div>
+      <div class="col d-flex gap-3 list_margin">
+        <a href="{% url 'download_card' data.uuid %}">
+          <button
+            type="button"
+            class="btn btn-primary download_btn rounded-pill sm_font_size"
+          >
+            Download
+          </button>
+        </a>
+        <button
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#UpdateTeamMember{{data.id}}"
+          class="btn btn-warning border border-dark outline_dark_btn rounded-pill sm_font_size"
+        >
+          Update
+        </button>
+        <a href="{% url 'team_card' data.uuid data.full_name %}">
+          <button
+            type="button"
+            class="btn btn-outline-primary outline_btn d-flex justify-content-center rounded-pill sm_font_size"
+          >
+            <p class="mb-0 table_text muted">view →</p>
+          </button>
+        </a>
+      </div>
+    </div>
+  </li>
+
+  <!-- Update Team Member -->
+  <div
+    class="modal fade"
+    id="UpdateTeamMember{{data.id}}"
+    tabindex="-1"
+    aria-labelledby="UpdateTeamMemberLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="UpdateTeamMemberLabel">
+            {{data.full_name}}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          {% if data.qr_code %}
+          <center>
+            <img src="{{data.qr_code.url}}" alt="" class="qr_code_css mb-4" />
+          </center>
+
+          {% endif %}
+          <form method="POST">
+            {% csrf_token %}
+            <!-- Company Name -->
+            <div class="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                placeholder="e.g. Jane Mokoena"
+                required
+                value="{{data.full_name}}"
+              />
+            </div>
+
+            <!-- Job title -->
+            <div class="form-group">
+              <label>Job title</label>
+              <input
+                type="text"
+                name="role"
+                class="form-control"
+                placeholder="e.g. Receptionist"
+                required
+                value="{{data.role}}"
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label>Phone</label>
+              <input
+                type="text"
+                name="phone"
+                class="form-control"
+                placeholder="+27 83 836 8936"
+                required
+                value="{{data.phone}}"
+              />
+            </div>
+
+            <!-- Office No-->
+            <div class="form-group">
+              <label>Office no</label>
+              <input
+                type="text"
+                name="office_no"
+                class="form-control"
+                placeholder="011 836 8936"
+                required
+                value="{{data.office}}"
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="jane@consulmet.zo.za"
+                required
+                value="{{data.email}}"
+              />
+            </div>
+
+            <!-- Qualification -->
+            <div class="form-group">
+              <label>Qualification</label>
+              <input
+                type="text"
+                name="qualifications"
+                class="form-control"
+                placeholder="Phd,MBA,BSc,Eng(Chem)"
+                required
+                value="{{data.qualifications}}"
+              />
+            </div>
+
+            <input
+              type="text"
+              value="{{data.uuid}}"
+              name="member_uuid"
+              hidden
+            />
+            <button
+              class="btn btn-dark primary_btn my-3"
+              type="submit"
+              name="update_member"
+            >
+              Update
+            </button>
+
+            <button
+              type="submit"
+              name="delete_member"
+              class="btn btn-warning delete_user_btn mb-4 border border-dark"
+            >
+              Delete Member
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="my-3" style="font-weight: 600">No Team Members</p>
+  {% endfor %}
+</ul>

@@ -1,0 +1,233 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+      crossorigin="anonymous"
+    />
+
+    <!-- HTMX SCRIPT  -->
+    <script src="https://unpkg.com/htmx.org@1.9.4"></script>
+
+    <!-- Google Icons  -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <!-- bootstrap-icons  -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Inter Google Font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Index css  -->
+    <link rel="stylesheet" href="{% static '/css/index.css' %}" />
+
+    <title>CONSULMET SA</title>
+  </head>
+  <body>
+    <!-- ======= Navbar  ======= -->
+    {% include 'partials/navbar.html' %}
+
+    <section class="container">
+      <!--======  Alert Message ======  -->
+      {% for message in messages %}
+      <div
+        class="alert alert-warning alert_style alert-dismissible fade show mt-4 mt-3"
+        role="alert"
+        style="font-weight: 600"
+      >
+        {{message}}
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- ======== Page Heading ======== -->
+    <section class="container mt-5">
+      <div class="row">
+        <div class="col-12 col-md-8 mb-3">
+          <h1 class="page_titles mb-1">Team Members</h1>
+          <p>
+            Manage employee profiles, roles, and contact details all in one
+            place.
+          </p>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+          <button
+            class="btn btn-dark primary_btn"
+            data-bs-toggle="modal"
+            data-bs-target="#addTeamMember"
+          >
+            + Add Team Member
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mt-3 section_card">
+      <!-- ======== Search Bar ======== -->
+      <form>
+        {% csrf_token %}
+        <div class="search-bar mb-3">
+          <input
+            hx-post="{% url 'search' %}"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#team_list_partial"
+            hx-indicator=".loading"
+            name="query"
+            hx-swap="innerHTML"
+            type="text"
+            placeholder="Search by name..."
+          />
+        </div>
+      </form>
+
+      <!-- ======== Team List Partial ======== -->
+      <div id="team_list_partial">
+        {% include 'partials/index_partial.html' %}
+      </div>
+    </section>
+
+    <!-- Add Team Member Modal -->
+    <div
+      class="modal fade"
+      id="addTeamMember"
+      tabindex="-1"
+      aria-labelledby="addTeamMemberLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addTeamMemberLabel">Add Team Member</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form method="POST">
+              {% csrf_token %}
+              <!-- Company Name -->
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  class="form-control"
+                  placeholder="e.g. Jane Mokoena"
+                  required
+                />
+              </div>
+
+              <!-- Job title -->
+              <div class="form-group">
+                <label>Job title</label>
+                <input
+                  type="text"
+                  name="role"
+                  class="form-control"
+                  placeholder="e.g. Compliance Manager"
+                />
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <label>Phone</label>
+                <input
+                  type="text"
+                  name="phone"
+                  class="form-control"
+                  placeholder="+27 83 836 8936"
+                />
+              </div>
+
+              <!-- Office No-->
+              <div class="form-group">
+                <label>Office no</label>
+                <input
+                  type="text"
+                  name="office_no"
+                  class="form-control"
+                  placeholder="+27 608 0364"
+                  value="+27 608 0364"
+                />
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="jane@consulmet.zo.za"
+                />
+              </div>
+
+              <!-- Qualification -->
+              <div class="form-group">
+                <label>Qualification</label>
+                <input
+                  type="text"
+                  name="qualifications"
+                  class="form-control"
+                  placeholder="Phd,MBA,BSc,Eng(Chem)"
+                />
+              </div>
+
+              <button
+                class="btn btn-dark primary_btn my-3"
+                type="submit"
+                name="add_team"
+              >
+                Create Team Member
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom spacing  -->
+    <div style="height: 150px; width: 100%"></div>
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Auto-hide alerts after 4 seconds -->
+    <script>
+      setTimeout(() => {
+        const alerts = document.querySelectorAll(".alert");
+        alerts.forEach((alert) => {
+          alert.classList.remove("show");
+          alert.classList.add("fade");
+          setTimeout(() => alert.remove(), 500); // remove from DOM after fade out
+        });
+      }, 2000);
+    </script>
+  </body>
+</html>

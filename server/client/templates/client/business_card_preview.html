@@ -1,0 +1,178 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Business Card</title>
+
+    <style>
+      /* ✅ PDF Page Size (Business Card) */
+      @page {
+        size: 88.9mm 50.8mm;
+        margin: 0;
+      }
+
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter_18pt-LightItalic.ttf' %}");
+        font-weight: 300;
+        font-style: italic;
+      }
+
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter_18pt-Regular.ttf' %}");
+        font-weight: 400;
+      }
+
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter_18pt-ExtraBold.ttf' %}");
+        font-weight: 700;
+      }
+
+      body {
+        width: 88.9mm;
+        height: 50.8mm;
+        margin: 0;
+        padding: 0;
+        /* font-family: Arial, sans-serif; */
+        font-family: "Inter", Arial, sans-serif;
+        background: white;
+        color: black;
+      }
+
+      /* ✅ Main Card Layout */
+      .card {
+        width: 100%;
+        height: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      /* Left Side */
+      .left {
+        width: 60%;
+        padding-right: 5px;
+        box-sizing: border-box;
+      }
+
+      /* Right Side */
+      .right {
+        width: 40%;
+        text-align: center;
+      }
+
+      /* Logo */
+      .logo {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+
+      /* Name + Role */
+      .name {
+        font-size: 11px;
+        /* font-weight: bold; */
+        font-weight: 800;
+        margin-top: 3px;
+        /* font-family: "Inter", sans-serif; */
+      }
+
+      .role {
+        font-size: 10px;
+        margin-top: 4px;
+        margin-bottom: 4px;
+        color: #444;
+        font-family: inter;
+      }
+
+      .qualifications {
+        font-size: 8px;
+        margin-bottom: 6px;
+        font-weight: 300;
+        font-style: italic;
+      }
+
+      /* Contact Info */
+      .info {
+        font-size: 8px;
+        line-height: 1.4;
+        color: #0001fc;
+      }
+
+      .website {
+        font-size: 9px;
+        margin-top: 6px;
+        font-weight: bold;
+      }
+
+      /* QR Code */
+      .qr_code {
+        width: 100px;
+        height: 100px;
+        /* width: 75px;
+        height: 75px; */
+        margin-bottom: 5px;
+      }
+
+      /* Address */
+      .address {
+        font-size: 8px;
+        line-height: 1.3;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <!-- ✅ LEFT SIDE -->
+      <div class="left">
+        <img src="{{ logo_path }}" alt="Logo" class="logo" />
+
+        <center>
+          <div class="name">{{ member.full_name }}</div>
+          <div
+            class="name"
+            style="
+              margin-top: 3px;
+              margin-bottom: 5px;
+              font-size: 8px !important;
+            "
+          >
+            {{ member.role }}
+          </div>
+
+          {% if member.qualifications %}
+          <div class="qualifications">{{ member.qualifications }}</div>
+          {% endif %}
+
+          <div class="info">
+            Cellphone: {{ member.phone }} <br />
+            Office: {{ member.office }} <br />
+            Email: {{ member.email }}
+          </div>
+
+          <div class="website">www.consulmet.com</div>
+        </center>
+      </div>
+
+      <!-- ✅ RIGHT SIDE -->
+      <div class="right">
+        {% if qr_code_path %}
+        <img src="{{ qr_code_path }}" alt="QR Code" class="qr_code" />
+        {% endif %}
+
+        <div class="address">
+          <strong>Address:</strong> 15 Friesland Drive,<br />
+          Longmeadow Business Estate South<br />
+          Moddersfontein 1644, Johannesburg
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
